@@ -1,0 +1,57 @@
+# Vérifications automatiques à chaque envoi de code et à chaque demande de fusion
+name: Vérifications
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  base-de-donnees:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Migrations, données de test et scénarios
+        run: |
+          P="psql -h localhost -U postgres -v ON_ERROR_STOP=1 -q"
+          $P -f supabase/tests/_auth_local.sql
+          for f in supabase/migrations/*.sql supabase/seed.sql; do $P -f "$f"; done
+          $P -f supabase/tests/scenario_course.sql
+          $P -f supabase/tests/scenario_yobbu_pour_tous.sql
+
+  fonctions-serveur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno test --allow-env supabase/functions/_shared/outils_test.ts
+      - run: deno check supabase/functions/*/index.ts
+
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Paquets partagés
+        run: |
+          for p in yobbu_i18n yobbu_ui yobbu_core; do
+            (cd packages/$p && flutter pub get && flutter analyze && flutter test)
+          done
+      - name: Applications
+        run: |
+          for a in client partenaire; do
+            (cd apps/$a && flutter pub get && flutter analyze)
+          done

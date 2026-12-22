@@ -1,0 +1,22 @@
+name: yobbu_core
+description: Connexion au serveur, modèles et services partagés de Yobbu.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.8.0
+  just_audio: ^0.9.42
+  uuid: ^4.5.1
+  yobbu_i18n:
+    path: ../yobbu_i18n
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0

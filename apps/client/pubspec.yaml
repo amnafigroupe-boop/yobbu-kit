@@ -1,0 +1,27 @@
+name: yobbu_client
+description: Application client Yobbu (moto et repas), utilisable sans savoir lire.
+version: 0.1.0+1
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  geolocator: ^13.0.1
+  shared_preferences: ^2.3.2
+  yobbu_core:
+    path: ../../packages/yobbu_core
+  yobbu_ui:
+    path: ../../packages/yobbu_ui
+  yobbu_i18n:
+    path: ../../packages/yobbu_i18n
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0

@@ -1,0 +1,2 @@
+Placez ici les enregistrements en français (format .m4a, mono, 64 kbit/s).
+Liste complète : docs/script_enregistrement_voix.md

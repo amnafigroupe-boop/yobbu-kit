@@ -1,0 +1,9 @@
+# Règles de qualité du code, partagées par tout le dépôt.
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    prefer_single_quotes: true
+    avoid_print: true
+    require_trailing_commas: false

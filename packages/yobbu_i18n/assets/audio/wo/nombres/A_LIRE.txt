@@ -1,0 +1,1 @@
+Nombres pour annoncer les prix : n_1 à n_99, n_100 à n_900, n_50, mille, fcfa.

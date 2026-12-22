@@ -1,0 +1,15 @@
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+# Supabase
+supabase/.branches
+supabase/.temp
+.env
+.env.*
+# Éditeurs
+.idea/
+.vscode/
+*.iml

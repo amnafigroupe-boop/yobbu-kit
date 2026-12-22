@@ -1,0 +1,20 @@
+name: yobbu_ui
+description: Couleurs, thème et composants accessibles de Yobbu (gros boutons, voix, icônes).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  url_launcher: ^6.3.0
+  yobbu_i18n:
+    path: ../yobbu_i18n
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0

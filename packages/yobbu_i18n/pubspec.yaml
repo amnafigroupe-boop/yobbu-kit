@@ -1,0 +1,25 @@
+name: yobbu_i18n
+description: Textes et consignes vocales de Yobbu, en français et en wolof.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  assets:
+    - assets/audio/
+    - assets/audio/wo/
+    - assets/audio/fr/
+    - assets/audio/wo/nombres/
+    - assets/audio/fr/nombres/

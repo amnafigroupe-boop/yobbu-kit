@@ -1,0 +1,57 @@
+# Réglages de Supabase en local (supabase start)
+project_id = "yobbu-kit"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 16
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+enabled = true
+port = 54323
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+jwt_expiry = 3600
+enable_signup = true
+
+# Connexion par numéro de téléphone + code SMS, sans mot de passe (EF-ACC-04)
+[auth.sms]
+enable_signup = true
+enable_confirmations = true
+template = "Yobbu : votre code est {{ .Code }}"
+max_frequency = "30s"
+
+# En local, ces numéros reçoivent toujours le code 123456, sans vrai SMS
+[auth.sms.test_otp]
+221771111111 = "123456"
+221772222222 = "123456"
+221777777777 = "123456"
+
+[auth.sms.twilio]
+enabled = false
+account_sid = ""
+message_service_sid = ""
+auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+
+[edge_runtime]
+enabled = true
+policy = "per_worker"
+
+[functions.creer_course_assistee]
+verify_jwt = true
