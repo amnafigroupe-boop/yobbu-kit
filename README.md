@@ -222,4 +222,5 @@ L'écran « Commander pour un client » du tableau de bord (agents) et de l'app 
 4. **Demander à Claude** : coller le fichier concerné et le message d'erreur complet, et dire ce que vous attendiez.
 5. **Bloqué plus d'une demi-journée** : on le dit dans le point écrit de la semaine sur WhatsApp (ou avant), et on retire la fonction du sprint si besoin.
 #   y u b b u - k i t  
+ #   y o b b u - k i t  
  
